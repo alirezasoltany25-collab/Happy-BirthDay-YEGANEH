@@ -1,0 +1,406 @@
+﻿/* =========================
+   تنظیمات کلی
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient( 180deg, #07111f, #101d35, #172642 );
+    color: white;
+    font-family: 'B Koodak' , 'B Nazanin';
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+
+/* =========================
+   ستاره‌ها
+========================= */
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+
+.star {
+    position: absolute;
+    top: -30px;
+    color: white;
+    font-size: 24px;
+    text-shadow: 0 0 8px white, 0 0 16px white;
+    animation: starFall linear forwards, starTwinkle 0.9s ease-in-out infinite;
+}
+
+
+/* حرکت ستاره به سمت پایین */
+
+@keyframes starFall {
+
+    from {
+        top: -30px;
+    }
+
+    to {
+        top: 100vh;
+    }
+}
+
+
+/* چشمک زدن ستاره */
+
+@keyframes starTwinkle {
+
+    0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.65);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.35);
+    }
+}
+
+
+/* =========================
+   کارت تولد
+========================= */
+
+.birthday-card {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    max-width: 550px;
+    padding: 45px 25px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================
+   کلاه فارغ‌التحصیلی
+========================= */
+
+.graduation {
+    font-size: 55px;
+    margin-bottom: 5px;
+    animation: graduationFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes graduationFloat {
+
+    0%, 100% {
+        transform: rotate(-3deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+
+/* =========================
+   کیک
+========================= */
+
+.birthday-icon {
+    font-size: 70px;
+    margin-bottom: 15px;
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+
+@keyframes cakeFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =========================
+   متن‌ها
+========================= */
+
+.birthday-card h1 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+
+.birthday-card p {
+    font-size: 22px;
+    margin: 15px 0 8px;
+}
+
+
+.birthday-card span {
+    font-size: 18px;
+    opacity: 0.85;
+}
+
+
+/* =========================
+   نماد دی ماه
+========================= */
+
+.zodiac {
+    margin-top: 20px;
+    font-size: 20px;
+    opacity: 0.9;
+}
+
+
+/* =========================
+   دکمه نامه
+========================= */
+
+.letter-button {
+    margin-top: 30px;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+    .letter-button:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: scale(1.05);
+    }
+
+/* =========================
+   پاکت نامه
+========================= */
+
+.envelope-container {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(3, 8, 18, 0.82);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+
+    /* نمایش پاکت */
+
+    .envelope-container.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+
+/* خود پاکت */
+
+.envelope {
+    position: relative;
+    width: 330px;
+    height: 220px;
+    background: #d7e5f5;
+    border-radius: 8px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transform: scale(0.9);
+    transition: transform 0.5s ease;
+}
+
+
+.envelope-container.show .envelope {
+    transform: scale(1);
+}
+
+
+/* در پاکت */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 165px solid transparent;
+    border-right: 165px solid transparent;
+    border-top: 115px solid #b8cde5;
+    transform-origin: top center;
+    transition: transform 0.7s ease;
+    z-index: 4;
+}
+
+
+/* کاغذ */
+
+.letter-paper {
+    position: absolute;
+    left: 15px;
+    right: 15px;
+    bottom: 10px;
+    height: 190px;
+    background: #fffdf7;
+    color: #172033;
+    border-radius: 6px;
+    overflow: hidden;
+    z-index: 2;
+    transition: transform 0.9s ease, height 0.9s ease;
+}
+
+
+/* باز شدن پاکت */
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+
+/* بیرون آمدن نامه */
+
+.envelope.open .letter-paper {
+    transform: translateY(-83px);
+    height: 55vh;
+    max-height: 450px;
+    overflow-y: auto;
+    z-index: 5;
+}
+
+
+/* متن */
+
+.letter-content {
+    padding: 30px;
+    direction: rtl;
+    text-align: right;
+}
+
+
+.letter-icon {
+    text-align: center;
+    font-size: 45px;
+    margin-bottom: 5px;
+}
+
+
+.letter-content h2 {
+    text-align: center;
+    color: #203b63;
+    font-size: 26px;
+    margin: 5px 0 25px;
+}
+
+
+.letter-content p {
+    font-size: 16px;
+    line-height: 2.2;
+    margin-bottom: 20px;
+}
+
+
+.special-quote {
+    text-align: center;
+    font-size: 22px !important;
+    font-weight: bold;
+    color: #31577f;
+}
+
+
+.english-wish {
+    text-align: center;
+    direction: ltr;
+    font-weight: bold;
+}
+
+
+.signature {
+    text-align: left;
+    margin-top: 35px;
+}
+
+
+/* اسکرول */
+
+/*.letter-paper {
+    scrollbar-width: thin;
+    scrollbar-color: #9fb5cf transparent;
+}
+
+
+    .letter-paper::-webkit-scrollbar {
+        width: 7px;
+    }
+
+
+    .letter-paper::-webkit-scrollbar-thumb {
+        background: #9fb5cf;
+        border-radius: 10px;
+    }*/
+
+
+/* راهنمای زیر پاکت */
+
+.envelope-hint {
+    margin-top: 340px;
+    color: white;
+    opacity: 0.8;
+    font-size: 14px;
+}
+@media (max-height: 700px) {
+    .envelope.open .letter-paper {
+        transform: translateY(-80px);
+        height: 60vh;
+        max-height: 430px;
+    }
+}
+
+@media (max-width: 500px) {
+    .envelope {
+        width: 300px;
+        height: 200px;
+    }
+
+    .envelope-flap {
+        border-left-width: 150px;
+        border-right-width: 150px;
+        border-top-width: 105px;
+    }
+
+    .letter-content {
+        padding: 22px;
+    }
+
+        .letter-content p {
+            font-size: 15px;
+            line-height: 2;
+        }
+}
